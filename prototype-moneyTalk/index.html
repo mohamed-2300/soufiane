@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Budget Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-icon" title="Dashboard" onclick="window.location.href='index.html'">
+            <img src="assets/img/icons/dashboard.png" alt="Dashboard Icon">
+        </div>
+        <div class="sidebar-icon" title="Export Data" onclick="exportToCSV()">
+            <img src="assets/img/icons/export.png" alt="Export Icon">
+        </div>
+        <div class="sidebar-icon" title="Set Budget Goals" onclick="showBudgetSetup()">
+            <img src="assets/img/icons/budget-goals.png" alt="Budget Goals Icon">
+        </div>
+        <div class="sidebar-icon" title="Add Savings Goal" onclick="showSavingsModal()">
+            <img src="assets/img/icons/savings-goal.png" alt="Savings Goal Icon">
+        </div>
+        <div class="sidebar-separator"></div>
+        <div class="sidebar-icon" title="Settings" onclick="window.location.href='settings.html'">
+            <img src="assets/img/icons/settings.png" alt="Settings Icon">
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Header with Icons -->
+        <header class="main-header">
+            <div class="theme-toggle-container">
+                <!-- Month Filter -->
+                <div class="month-filter-wrapper">
+                    <select id="monthFilter" class="month-filter-select">
+                        <option value="all">All</option>
+                        <option value="0">Jan</option>
+                        <option value="1">Feb</option>
+                        <option value="2">Mar</option>
+                        <option value="3">Apr</option>
+                        <option value="4">May</option>
+                        <option value="5">Jun</option>
+                        <option value="6">Jul</option>
+                        <option value="7">Aug</option>
+                        <option value="8">Sep</option>
+                        <option value="9">Oct</option>
+                        <option value="10">Nov</option>
+                        <option value="11">Dec</option>
+                    </select>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle">
+                    <img src="assets/img/icons/dark-mode.png" alt="Light Mode Icon">
+                </button>
+                
+                <!-- Notification Bell -->
+                <div class="notification-container">
+                    <button class="notification-bell" id="notificationBell">
+                        <img src="assets/img/icons/bell.png" alt="Notification Icon">
+                        <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button class="clear-notifications" onclick="clearNotifications()">Clear All</button>
+                        </div>
+                        <div class="notification-list" id="notificationList">
+                            <div class="empty-notifications">No notifications yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="dashboard">
+                <!-- UPDATED STATS GRID TO MATCH IMAGE STYLE -->
+                
+<div class="stats-grid">
+    <div class="stat-card income">
+        <div class="stat-card-header">
+            <span class="stat-change positive">+0.0%</span>
+            <img src="assets/img/icons/trend-up.png" alt="Trend Up" class="stat-icon">
+        </div>
+        <div class="amount" id="totalIncome">$0.00</div>
+        <h3>Total Income</h3>
+    </div>
+    <div class="stat-card expense">
+        <div class="stat-card-header">
+            <span class="stat-change negative">+0.0%</span>
+            <img src="assets/img/icons/trend-up.png" alt="Trend Up" class="stat-icon">
+        </div>
+        <div class="amount" id="totalExpense">$0.00</div>
+        <h3>Total Expenses</h3>
+    </div>
+    <div class="stat-card balance">
+        <div class="stat-card-header">
+            <span class="stat-change positive">+0.0%</span>
+            <img src="assets/img/icons/trend-up.png" alt="Trend Up" class="stat-icon">
+        </div>
+        <div class="amount" id="netBalance">$0.00</div>
+        <h3>Net Balance</h3>
+    </div>
+    <div class="stat-card savings">
+        <div class="stat-card-header">
+            <span class="stat-change positive">+0.0%</span>
+            <img src="assets/img/icons/trend-up.png" alt="Trend Up" class="stat-icon">
+        </div>
+        <div class="amount" id="savingsRate">0%</div>
+        <h3>Savings Rate</h3>
+    </div>
+</div>
+
+                <!-- NEW SAVINGS GOALS SECTION -->
+                <div class="savings-container">
+                    <h2>
+                        <img src="assets/img/icons/savings-goal.png" alt="Savings Goal Icon">
+                        Savings Goals Tracker
+                    </h2>
+                    <div class="savings-grid" id="savingsGoals">
+                        <div class="empty-state">
+                            <p>No savings goals set yet. Click "Add Savings Goal" to start!</p>
+                            <button class="btn btn-primary" onclick="showSavingsModal()">
+                                <img src="assets/img/icons/savings-goal.png" alt="Savings Goal Icon">
+                                Add Savings Goal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Goals Section -->
+                <div class="budget-container">
+                    <h2>
+                        <img src="assets/img/icons/budget-goals.png" alt="Budget Goals Icon">
+                        Budget Goals & Spending Alerts
+                    </h2>
+                    <div class="budget-grid" id="budgetGoals">
+                        <div class="empty-state">
+                            <p>No budget goals set yet. Click "Set Budget Goals" to start!</p>
+                            <button class="btn btn-primary" onclick="showBudgetSetup()">
+                                <img src="assets/img/icons/budget-goals.png" alt="Budget Goals Icon">
+                                Set Up Budget Goals
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="view-btn active" onclick="changeView('monthly')">
+                        <img src="assets/img/icons/calendar.png" alt="Calendar Icon" class="icon-img">
+                        Monthly View
+                    </button>
+                    <button class="view-btn" onclick="changeView('daily')">
+                        <img src="assets/img/icons/calendar-day.png" alt="Chart Icon" class="icon-img">
+                        Daily View
+                    </button>
+                    <button class="view-btn" onclick="changeView('weekly')">
+                        <img src="assets/img/icons/calendar-week.png" alt="Trend Icon" class="icon-img">
+                        Weekly View
+                    </button>
+                </div>
+
+                <div class="chart-container">
+                    <h2 id="chartTitle">
+                        <img src="assets/img/icons/calendar.png" alt="Chart Icon">
+                        Monthly Overview - Income vs Expenses
+                    </h2>
+                    <div class="monthly-bars" id="monthlyChart"></div>
+                    <div class="daily-bars" id="dailyChart" style="display: none;"></div>
+                    <div class="monthly-bars" id="weeklyChart" style="display: none;"></div>
+                </div>
+
+                <div class="sections">
+                    <div class="section">
+                        <h2>
+                            <img src="assets/img/icons/income.png" alt="Income Icon">
+                            Add Income
+                        </h2>
+                        <div class="input-group">
+                            <input type="text" id="incomeDesc" placeholder="Description (e.g., Salary, Freelance)">
+                            <input type="number" id="incomeAmount" placeholder="Amount" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <input type="date" id="incomeDate">
+                            <select id="incomeCategory">
+                                <option value="salary">Salary</option>
+                                <option value="freelance">Freelance</option>
+                                <option value="investment">Investment</option>
+                                <option value="gift">Gift</option>
+                                <option value="other">Other Income</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Add and Filter Row -->
+                        <div class="add-filter-row">
+                            <button class="btn btn-success" onclick="addIncome()">
+                                <img src="assets/img/icons/add.png" alt="Add Icon" class="icon-img">
+                                Add Income
+                            </button>
+                            
+                            <div class="filter-group">
+                                <label>Filter by Month:</label>
+                                <select id="incomeMonthFilter" onchange="updateTransactionLists()">
+                                    <option value="all">All Months</option>
+                                    <option value="0">January</option>
+                                    <option value="1">February</option>
+                                    <option value="2">March</option>
+                                    <option value="3">April</option>
+                                    <option value="4">May</option>
+                                    <option value="5">June</option>
+                                    <option value="6">July</option>
+                                    <option value="7">August</option>
+                                    <option value="8">September</option>
+                                    <option value="9">October</option>
+                                    <option value="10">November</option>
+                                    <option value="11">December</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="transactions" id="incomeList"></div>
+                    </div>
+
+                    <div class="section">
+                        <h2>
+                            <img src="assets/img/icons/expense.png" alt="Expense Icon" >
+                            Add Expense
+                        </h2>
+                        <div class="input-group">
+                            <input type="text" id="expenseDesc" placeholder="Description (e.g., Rent, Groceries)">
+                            <input type="number" id="expenseAmount" placeholder="Amount" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <input type="date" id="expenseDate">
+                            <select id="expenseCategory">
+                                <option value="housing">Housing (Rent/Mortgage)</option>
+                                <option value="food">Food & Dining</option>
+                                <option value="transport">Transportation</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="other">Other Expenses</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Add and Filter Row -->
+                        <div class="add-filter-row">
+                            <button class="btn btn-danger" onclick="addExpense()">
+                                <img src="assets/img/icons/add.png" alt="Add Icon" class="icon-img">
+                                Add Expense
+                            </button>
+                            
+                            <div class="filter-group">
+                                <label>Filter by Month:</label>
+                                <select id="expenseMonthFilter" onchange="updateTransactionLists()">
+                                    <option value="all">All Months</option>
+                                    <option value="0">January</option>
+                                    <option value="1">February</option>
+                                    <option value="2">March</option>
+                                    <option value="3">April</option>
+                                    <option value="4">May</option>
+                                    <option value="5">June</option>
+                                    <option value="6">July</option>
+                                    <option value="7">August</option>
+                                    <option value="8">September</option>
+                                    <option value="9">October</option>
+                                    <option value="10">November</option>
+                                    <option value="11">December</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="transactions" id="expenseList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Setup Modal -->
+    <div id="budgetModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <h2 style="margin-bottom: 20px; color: #495057;">
+                <img src="assets/img/icons/budget-goals.png" alt="Budget Goals Icon" style="width: 24px; height: 24px; margin-right: 8px;">
+                Set Monthly Budget Goals
+            </h2>
+            <div id="budgetForm">
+                <!-- Budget form will be generated here -->
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-success" onclick="saveBudgetGoals()">
+                    <img src="assets/img/icons/save.png" alt="Save Icon">
+                    Save Budget Goals
+                </button>
+                <button class="btn btn-danger" onclick="closeBudgetModal()">
+                    <img src="assets/img/icons/cancel.png" alt="Cancel Icon">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW SAVINGS GOAL MODAL -->
+    <div id="savingsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <h2 style="margin-bottom: 20px; color: #495057;">
+                <img src="assets/img/icons/savings-goal.png" alt="Savings Goal Icon" style="width: 24px; height: 24px; margin-right: 8px;">
+                Add Savings Goal
+            </h2>
+            <div id="savingsForm">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #495057;">
+                        Goal Name
+                    </label>
+                    <input type="text" id="savingsName" placeholder="e.g., Emergency Fund, Vacation" style="width: 100%; padding: 10px; border: 2px solid #dee2e6; border-radius: 8px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #495057;">
+                        Target Amount
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="savingsTarget" placeholder="0.00" step="0.01" style="flex: 1; padding: 10px; border: 2px solid #dee2e6; border-radius: 8px;">
+                        <span style="padding: 10px; color: #667eea; font-weight: 600;" id="savingsCurrency">$</span>
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #495057;">
+                        Current Amount Saved
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="savingsCurrent" placeholder="0.00" step="0.01" style="flex: 1; padding: 10px; border: 2px solid #dee2e6; border-radius: 8px;">
+                        <span style="padding: 10px; color: #667eea; font-weight: 600;" id="savingsCurrency2">$</span>
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #495057;">
+                        Monthly Contribution (Optional)
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="savingsMonthly" placeholder="0.00" step="0.01" style="flex: 1; padding: 10px; border: 2px solid #dee2e6; border-radius: 8px;">
+                        <span style="padding: 10px; color: #667eea; font-weight: 600;" id="savingsCurrency3">$</span>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-success" onclick="saveSavingsGoal()">
+                    <img src="assets/img/icons/save.png" alt="Save Icon">
+                    Save Goal
+                </button>
+                <button class="btn btn-danger" onclick="closeSavingsModal()">
+                    <img src="assets/img/icons/cancel.png" alt="Cancel Icon">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW CELEBRATION MODAL - HIDDEN BY DEFAULT -->
+    <div class="celebration" id="celebrationModal" style="display: none;">
+        <div class="celebration-content">
+            <h2>
+                <img src="assets/img/icons/celebration.png" alt="Celebration Icon" style="width: 32px; height: 32px;">
+                Congratulations!
+                <img src="assets/img/icons/celebration.png" alt="Celebration Icon" style="width: 32px; height: 32px;">
+            </h2>
+            <p id="celebrationMessage">You've reached your savings goal!</p>
+            <button class="btn btn-success" onclick="closeCelebration()">
+                <img src="assets/img/icons/check.png" alt="Check Icon">
+                Awesome!
+            </button>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

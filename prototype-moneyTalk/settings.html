@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Ultimate Budget Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Sidebar (same as index.html) -->
+    <div class="sidebar">
+        <div class="sidebar-icon" title="Dashboard" onclick="window.location.href='index.html'">📊</div>
+        <div class="sidebar-icon" title="Export Data" onclick="exportToCSV()">📥</div>
+        <div class="sidebar-icon" title="Set Budget Goals" onclick="showBudgetSetup()">🎯</div>
+        <div class="sidebar-icon" title="Add Savings Goal" onclick="showSavingsModal()">💰</div>
+        <div class="sidebar-separator"></div>
+        <div class="sidebar-icon" title="Settings" onclick="window.location.href='settings.html'">⚙️</div>
+    </div>
+
+    <!-- Theme Toggle Container for Settings Page -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="settingsThemeToggle">
+            <span class="theme-toggle-icon"></span>
+        </button>
+    </div>
+
+    <div class="settings-wrapper">
+        <!-- Success/Error Messages -->
+        <div id="successMessage" class="message success" style="display: none;">
+            ✅ Settings saved successfully!
+        </div>
+        <div id="errorMessage" class="message error" style="display: none;">
+            ❌ An error occurred. Please try again.
+        </div>
+        
+        <!-- 2-Column Grid for Settings Cards -->
+        <div class="settings-grid">
+            <!-- Currency Settings -->
+            <div class="settings-card">
+                <h2>💰 Currency</h2>
+                <div class="settings-item">
+                    <label for="settingsCurrency">Default Currency</label>
+                    <select id="settingsCurrency" class="currency-select">
+                        <option value="د.م.">د.م. MAD - Moroccan Dirham</option>
+                        <option value="$">$ USD - US Dollar</option>
+                        <option value="€">€ EUR - Euro</option>
+                    </select>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #94a3b8;">
+                        This will be used as the default currency for all transactions.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Theme Settings -->
+            <div class="settings-card">
+                <h2>🎨 Theme</h2>
+                <div class="settings-item">
+                    <div class="theme-switch-wrapper">
+                        <div class="theme-switch-label">
+                            <span class="theme-icon">🌙</span>
+                            <span>Dark Mode</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="themeSwitch">
+                            <span class="slider"></span>
+                        </label>
+                        <div class="theme-switch-label">
+                            <span>Light Mode</span>
+                            <span class="theme-icon">☀️</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #94a3b8;">
+                        Choose your preferred theme. Changes apply instantly.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Categories Management - Spans both columns on desktop -->
+            <div class="settings-card category-card">
+                <h2>📋 Categories</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                    <div class="settings-item">
+                        <h3 style="font-size: 1.1em; margin-bottom: 15px; color: #cbd5e1;">Income Categories</h3>
+                        <div id="incomeCategoriesList" class="category-list">
+                            <div class="empty-categories">No custom income categories added yet</div>
+                        </div>
+                        <div class="category-input-group">
+                            <input type="text" id="newIncomeCategory" placeholder="New income category (e.g., Bonus, Rental)">
+                            <button class="btn btn-primary" onclick="addIncomeCategory()">Add</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <h3 style="font-size: 1.1em; margin-bottom: 15px; color: #cbd5e1;">Expense Categories</h3>
+                        <div id="expenseCategoriesList" class="category-list">
+                            <div class="empty-categories">No custom expense categories added yet</div>
+                        </div>
+                        <div class="category-input-group">
+                            <input type="text" id="newExpenseCategory" placeholder="New expense category (e.g., Subscriptions, Pet Care)">
+                            <button class="btn btn-primary" onclick="addExpenseCategory()">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-warning" onclick="resetCategories()">🔄 Reset to Default Categories</button>
+                </div>
+            </div>
+            
+            <!-- Data Management -->
+            <div class="settings-card">
+                <h2>💾 Data Management</h2>
+                <div class="settings-item">
+                    <h3 style="font-size: 1.1em; margin-bottom: 15px; color: #cbd5e1;">Backup & Restore</h3>
+                    <div class="data-management-buttons">
+                        <button class="btn btn-export" onclick="exportDataJSON()">
+                            📥 Export Data (JSON)
+                        </button>
+                        <button class="btn btn-export" onclick="downloadBackup()">
+                            💾 Download Backup File
+                        </button>
+                        <button class="btn btn-primary" onclick="showImportModal()">
+                            📤 Import Data
+                        </button>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 0.9em; color: #94a3b8;">
+                        Your data includes all transactions, budgets, and savings goals.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Danger Zone -->
+        <div class="danger-zone">
+            <h2>⚠️ Danger Zone</h2>
+            <p style="color: #f87171; margin-bottom: 20px;">
+                These actions are irreversible. Please proceed with caution.
+            </p>
+            <div class="danger-buttons">
+                <button class="btn btn-danger" onclick="resetAllData()">
+                    🗑️ Reset All Data (Delete Everything)
+                </button>
+                <p style="font-size: 0.9em; color: #94a3b8; text-align: center; margin-top: 10px;">
+                    This will delete all your transactions, budgets, and savings goals.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Back to Dashboard -->
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="back-button">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </div>
+    
+    <!-- Import Data Modal -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <h3>📤 Import Data</h3>
+            <p style="color: #94a3b8; margin-bottom: 20px;">
+                Select a JSON backup file to restore your data.
+            </p>
+            <input type="file" id="importFile" class="file-input" accept=".json">
+            <div class="modal-buttons">
+                <button class="btn btn-success" onclick="importData()">Import</button>
+                <button class="btn btn-danger" onclick="closeImportModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Settings-specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved settings
+            loadSettings();
+            
+            // Initialize theme toggle for settings page
+            const themeToggle = document.getElementById('settingsThemeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    document.body.classList.toggle('light-mode');
+                    const isLightMode = document.body.classList.contains('light-mode');
+                    localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+                    
+                    // Update the switch if it exists
+                    const themeSwitch = document.getElementById('themeSwitch');
+                    if (themeSwitch) {
+                        themeSwitch.checked = isLightMode;
+                    }
+                });
+            }
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                const themeSwitch = document.getElementById('themeSwitch');
+                if (themeSwitch) themeSwitch.checked = true;
+            }
+            
+            // Switch toggle
+            const themeSwitch = document.getElementById('themeSwitch');
+            if (themeSwitch) {
+                themeSwitch.addEventListener('change', function() {
+                    document.body.classList.toggle('light-mode', this.checked);
+                    localStorage.setItem('theme', this.checked ? 'light' : 'dark');
+                });
+            }
+            
+            // Currency change handler
+            const currencySelect = document.getElementById('settingsCurrency');
+            if (currencySelect) {
+                currencySelect.addEventListener('change', function() {
+                    localStorage.setItem('selectedCurrency', this.value);
+                    showMessage('success', 'Currency saved successfully!');
+                });
+            }
+            
+            // Load categories
+            loadCategories();
+        });
+        
+        function loadSettings() {
+            // Load currency
+            const savedCurrency = localStorage.getItem('selectedCurrency') || 'د.م.';
+            const currencySelect = document.getElementById('settingsCurrency');
+            if (currencySelect) {
+                currencySelect.value = savedCurrency;
+            }
+        }
+        
+        function showMessage(type, text) {
+            const messageDiv = type === 'success' ? 
+                document.getElementById('successMessage') : 
+                document.getElementById('errorMessage');
+            
+            if (messageDiv) {
+                messageDiv.textContent = text;
+                messageDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        function loadCategories() {
+            // Load custom income categories
+            const customIncomeCategories = JSON.parse(localStorage.getItem('customIncomeCategories') || '[]');
+            const incomeList = document.getElementById('incomeCategoriesList');
+            
+            if (incomeList) {
+                if (customIncomeCategories.length === 0) {
+                    incomeList.innerHTML = '<div class="empty-categories">No custom income categories added yet</div>';
+                } else {
+                    incomeList.innerHTML = customIncomeCategories.map(category => `
+                        <div class="category-item">
+                            <span>${category}</span>
+                            <button class="delete-category" onclick="deleteIncomeCategory('${category}')">Delete</button>
+                        </div>
+                    `).join('');
+                }
+            }
+            
+            // Load custom expense categories
+            const customExpenseCategories = JSON.parse(localStorage.getItem('customExpenseCategories') || '[]');
+            const expenseList = document.getElementById('expenseCategoriesList');
+            
+            if (expenseList) {
+                if (customExpenseCategories.length === 0) {
+                    expenseList.innerHTML = '<div class="empty-categories">No custom expense categories added yet</div>';
+                } else {
+                    expenseList.innerHTML = customExpenseCategories.map(category => `
+                        <div class="category-item">
+                            <span>${category}</span>
+                            <button class="delete-category" onclick="deleteExpenseCategory('${category}')">Delete</button>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+        
+        function addIncomeCategory() {
+            const input = document.getElementById('newIncomeCategory');
+            const category = input.value.trim();
+            
+            if (!category) {
+                showMessage('error', 'Please enter a category name');
+                return;
+            }
+            
+            const customCategories = JSON.parse(localStorage.getItem('customIncomeCategories') || '[]');
+            
+            if (customCategories.includes(category)) {
+                showMessage('error', 'Category already exists');
+                return;
+            }
+            
+            customCategories.push(category);
+            localStorage.setItem('customIncomeCategories', JSON.stringify(customCategories));
+            input.value = '';
+            loadCategories();
+            showMessage('success', 'Income category added successfully!');
+            
+            // Sync with main page
+            syncCategoriesWithMainPage();
+        }
+        
+        function addExpenseCategory() {
+            const input = document.getElementById('newExpenseCategory');
+            const category = input.value.trim();
+            
+            if (!category) {
+                showMessage('error', 'Please enter a category name');
+                return;
+            }
+            
+            const customCategories = JSON.parse(localStorage.getItem('customExpenseCategories') || '[]');
+            
+            if (customCategories.includes(category)) {
+                showMessage('error', 'Category already exists');
+                return;
+            }
+            
+            customCategories.push(category);
+            localStorage.setItem('customExpenseCategories', JSON.stringify(customCategories));
+            input.value = '';
+            loadCategories();
+            showMessage('success', 'Expense category added successfully!');
+            
+            // Sync with main page
+            syncCategoriesWithMainPage();
+        }
+        
+        function deleteIncomeCategory(category) {
+            if (!confirm(`Are you sure you want to delete the "${category}" category?`)) {
+                return;
+            }
+            
+            const customCategories = JSON.parse(localStorage.getItem('customIncomeCategories') || '[]');
+            const index = customCategories.indexOf(category);
+            
+            if (index > -1) {
+                customCategories.splice(index, 1);
+                localStorage.setItem('customIncomeCategories', JSON.stringify(customCategories));
+                loadCategories();
+                showMessage('success', 'Category deleted successfully!');
+                
+                // Sync with main page
+                syncCategoriesWithMainPage();
+            }
+        }
+        
+        function deleteExpenseCategory(category) {
+            if (!confirm(`Are you sure you want to delete the "${category}" category?`)) {
+                return;
+            }
+            
+            const customCategories = JSON.parse(localStorage.getItem('customExpenseCategories') || '[]');
+            const index = customCategories.indexOf(category);
+            
+            if (index > -1) {
+                customCategories.splice(index, 1);
+                localStorage.setItem('customExpenseCategories', JSON.stringify(customCategories));
+                loadCategories();
+                showMessage('success', 'Category deleted successfully!');
+                
+                // Sync with main page
+                syncCategoriesWithMainPage();
+            }
+        }
+        
+        function resetCategories() {
+            if (!confirm('Are you sure you want to reset all custom categories to defaults?')) {
+                return;
+            }
+            
+            localStorage.removeItem('customIncomeCategories');
+            localStorage.removeItem('customExpenseCategories');
+            loadCategories();
+            showMessage('success', 'Categories reset to defaults!');
+            
+            // Sync with main page
+            syncCategoriesWithMainPage();
+        }
+        
+        function showImportModal() {
+            document.getElementById('importModal').style.display = 'flex';
+        }
+        
+        function closeImportModal() {
+            document.getElementById('importModal').style.display = 'none';
+            const importFile = document.getElementById('importFile');
+            if (importFile) importFile.value = '';
+        }
+        
+        function resetAllData() {
+            // Use the existing clearAllData function from main script
+            if (typeof clearAllData === 'function') {
+                clearAllData();
+                showMessage('success', 'All data has been reset successfully!');
+            }
+        }
+        
+        function syncCategoriesWithMainPage() {
+            // This function saves a flag in localStorage that the main page can check
+            localStorage.setItem('categoriesUpdated', Date.now().toString());
+        }
+    </script>
+</body>
+</html>
